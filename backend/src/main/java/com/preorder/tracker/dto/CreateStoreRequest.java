@@ -8,10 +8,8 @@ import jakarta.validation.constraints.Size;
  * Records give you an immutable DTO with constructor, accessors, equals/hashCode/toString in one line.
  */
 public record CreateStoreRequest(
-        // TODO(validation-1): Reject null, "" and "   ": @NotBlank (optionally with message = "...")
-        String name,
+        @NotBlank String name,
 
-        // TODO(validation-2, optional): Limit length: @Size(max = 255)
-        String website
+        @NotBlank String website
 ) {
 }

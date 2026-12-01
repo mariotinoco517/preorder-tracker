@@ -18,34 +18,32 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 
-// TODO(entity-1): JPA entity
+
+@Entity
 public class Preorder {
 
-    // TODO(entity-2): generated primary key
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // TODO(entity-3): NOT NULL column
+    @Column(nullable = false)
     private String itemName;
 
-    // TODO(entity-5): NOT NULL, DECIMAL(10,2): @Column(nullable = false, precision = 10, scale = 2)
-    //  Interview Q: why BigDecimal and not double? (0.1 + 0.2 != 0.3 in binary floating point)
+    @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal totalPrice;
 
     private LocalDate expectedArrival;
 
-    // TODO(entity-6): Store the enum's NAME, not its position:
-    //  @Enumerated(EnumType.STRING) + @Column(nullable = false)
-    //  Interview Q: why is the default (ORDINAL) dangerous? (reordering the enum silently corrupts data)
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private PreorderStatus status = PreorderStatus.PENDING;
 
-    // TODO(entity-7): Many preorders -> one store. This is the OWNING side (the table gets a store_id FK):
-    //  @ManyToOne(fetch = FetchType.LAZY, optional = false) + @JoinColumn(name = "store_id", nullable = false)
-    //  Interview Q: why LAZY? (@ManyToOne defaults to EAGER and would load the store even when unused)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "store_id", nullable = false)
     private Store store;
 
-    // TODO(entity-8): One preorder -> many payments, inverse side:
-    //  @OneToMany(mappedBy = "preorder", cascade = CascadeType.ALL, orphanRemoval = true)
-    //  cascade ALL + orphanRemoval: deleting a preorder also deletes its payments.
+
+    @OneToMany(mappedBy = "preorder", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Payment> payments = new ArrayList<>();
 
     protected Preorder() {

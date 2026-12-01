@@ -20,8 +20,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-// TODO(controller-1): @RestController
-// TODO(controller-2): @RequestMapping("/api/preorders")
+@RestController
+@RequestMapping("/api/preorders")
 public class PreorderController {
 
     private final PreorderService preorderService;
@@ -30,40 +30,42 @@ public class PreorderController {
         this.preorderService = preorderService;
     }
 
-    // TODO(controller-3): POST /api/preorders. Add @Valid @RequestBody to the parameter and return 201 Created.
-    public ResponseEntity<PreorderResponse> create(CreatePreorderRequest request) {
-        throw new UnsupportedOperationException("TODO: PreorderController.create");
+    @PostMapping
+    public ResponseEntity<PreorderResponse> create(@Valid @RequestBody CreatePreorderRequest request) {
+        PreorderResponse created = preorderService.create(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    // TODO(controller-5): GET /api/preorders
+    @GetMapping
     public List<PreorderResponse> findAll() {
         return preorderService.findAll();
     }
 
-    // TODO(controller-6): GET /api/preorders/{id}. Use @GetMapping("/{id}") and put @PathVariable on the id
-    //  parameter to bind the {id} part of the URL to it.
-    public PreorderResponse findById(Long id) {
+    @GetMapping("/{id}")
+    public PreorderResponse findById(@PathVariable Long id) {
         return preorderService.findById(id);
     }
 
-    // TODO(controller-7): PUT /api/preorders/{id}. Add @PathVariable on id and @Valid @RequestBody on request. 200 OK.
-    //  Interview Q: PUT is idempotent and POST isn't. What does that mean?
-    public PreorderResponse update(Long id, UpdatePreorderRequest request) {
+    @PutMapping("/{id}")
+    public PreorderResponse update(@PathVariable Long id, @Valid @RequestBody UpdatePreorderRequest request) {
         return preorderService.update(id, request);
     }
 
-    // TODO(controller-8): DELETE /api/preorders/{id} -> 204 No Content: ResponseEntity.noContent().build()
-    public ResponseEntity<Void> delete(Long id) {
-        throw new UnsupportedOperationException("TODO: PreorderController.delete");
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        preorderService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
-    // TODO(controller-9): POST /api/preorders/{id}/payments -> 201 Created
-    public ResponseEntity<PaymentResponse> addPayment(Long id, CreatePaymentRequest request) {
-        throw new UnsupportedOperationException("TODO: PreorderController.addPayment");
+    @PostMapping("/{id}/payments")
+    public ResponseEntity<PaymentResponse> addPayment(@PathVariable Long id, @Valid @RequestBody CreatePaymentRequest request) {
+        PaymentResponse response = preorderService.addPayment(id, request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     // TODO(controller-10): GET /api/preorders/{id}/payments
-    public List<PaymentResponse> listPayments(Long id) {
+    @GetMapping("/{id}/payments")
+    public List<PaymentResponse> listPayments(@PathVariable Long id) {
         return preorderService.listPayments(id);
     }
 }

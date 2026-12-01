@@ -13,15 +13,12 @@ import jakarta.validation.constraints.Positive;
  * The store can't be changed after creation (a design choice you can defend).
  */
 public record UpdatePreorderRequest(
-        // TODO(validation-1): @NotBlank
-        String itemName,
+        @NotBlank String itemName,
 
-        // TODO(validation-3): @NotNull @Positive
-        BigDecimal totalPrice,
+        @NotNull @Positive BigDecimal totalPrice,
 
         LocalDate expectedArrival,
 
-        // TODO(validation-4): @NotNull. Lets the user mark a preorder ARRIVED or CANCELLED.
-        PreorderStatus status
+        @NotNull PreorderStatus status
 ) {
 }

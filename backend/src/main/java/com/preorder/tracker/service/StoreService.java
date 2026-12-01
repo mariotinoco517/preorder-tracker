@@ -1,15 +1,16 @@
 package com.preorder.tracker.service;
 
-import java.util.List;
-
 import com.preorder.tracker.dto.CreateStoreRequest;
 import com.preorder.tracker.dto.StoreResponse;
+import com.preorder.tracker.model.Store;
 import com.preorder.tracker.repository.StoreRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-// TODO(service-1): Register this class as a Spring bean in the service layer: @Service
-// TODO(service-2): Default every method to a read-only transaction: @Transactional(readOnly = true)
+import java.util.List;
+
+@Service
+@Transactional(readOnly = true)
 public class StoreService {
 
     private final StoreRepository storeRepository;
@@ -21,17 +22,13 @@ public class StoreService {
         this.storeRepository = storeRepository;
     }
 
-    // TODO(service-3): This method writes, so override the class default with a read-write transaction: @Transactional
+    @Transactional
     public StoreResponse create(CreateStoreRequest request) {
-        // TODO(service-4):
-        //  1. new Store(request.name(), request.website())
-        //  2. storeRepository.save(store)   (returns the saved entity, now with an id)
-        //  3. return StoreResponse.from(saved)
-        throw new UnsupportedOperationException("TODO: StoreService.create");
+        Store store = new Store(request.name(), request.website());
+        return StoreResponse.from(storeRepository.save(store));
     }
 
     public List<StoreResponse> findAll() {
-        // TODO(service-5): storeRepository.findAll(), then stream().map(StoreResponse::from).toList()
-        throw new UnsupportedOperationException("TODO: StoreService.findAll");
+        return storeRepository.findAll().stream().map(StoreResponse::from).toList();
     }
 }

@@ -9,10 +9,8 @@ import jakarta.validation.constraints.Positive;
 
 /** Request body for POST /api/preorders/{id}/payments. */
 public record CreatePaymentRequest(
-        // TODO(validation-3): Business rule "payment must be > 0": @NotNull @Positive
-        BigDecimal amount,
+        @NotNull @Positive BigDecimal amount,
 
-        // TODO(validation-5): @NotNull @PastOrPresent (you can't log a payment in the future)
-        LocalDate paidOn
+        @NotNull @PastOrPresent LocalDate paidOn
 ) {
 }
